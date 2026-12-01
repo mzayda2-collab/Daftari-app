@@ -5,6 +5,18 @@
 - Must-Have: 16
 - Should-Have: 2
 - Nice-to-Have: 2
+- Total Story Points: 83
+
+| Sprint | Stories | Points |
+|---|---|---|
+| Sprint 1 | #1 – #5 | 15 |
+| Sprint 2 | #6 – #10 | 21 |
+| Sprint 3 | #11 – #13 | 13 |
+| Sprint 4 | #14 – #16 | 13 |
+| Sprint 5 | #17 – #20 | 21 |
+| Sprint 6 | Final testing and presentation prep | – |
+
+The sprints follow the timeline in the Project Proposal (section 8). Sprint 1 stays within the first-sprint capacity (10–15 points). Sprint 2 is above it because the proposal groups all customer management in it; if the team's velocity is lower, Story #10 moves to Sprint 3. Sprint 5 contains only Should-Have and Nice-to-Have stories, done if time permits.
 
 
 ## Must-Have Stories (Priority 1)
