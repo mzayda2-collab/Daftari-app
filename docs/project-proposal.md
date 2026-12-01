@@ -98,8 +98,9 @@ The impact is lost income, wasted time, and damaged trust between the owner and 
 2. **Push Notifications & Payment Reminders** - Phone notifications when a customer's due date is near or has passed, even when the app is closed, with a one-tap WhatsApp reminder to the customer.
 
 3. **Full Reports Dashboard** - Collection rate, new debts vs. payments over the last 6 months in charts, overdue customers and top debtors.
+4. **Arabic & English Language** - Switch the whole app between Arabic (right-to-left) and English (left-to-right) from the profile screen.
 
-*These will be implemented if time permits.*
+*These will be implemented if time permits. Features 2 and 3 have the higher priority (Should-Have in the Product Backlog); features 1 and 4 are Nice-to-Have.*
 
 ## 6. Technical Stack
 
@@ -155,9 +156,9 @@ The impact is lost income, wasted time, and damaged trust between the owner and 
 
 **Sprint 3 (Week 7-8):** Debt and payment transactions with automatic balance calculation; customer transaction history screen.
 
-**Sprint 4 (Week 9-10):** Transaction archive & restore with balance recalculation; export customer statement to PDF and share.
+**Sprint 4 (Week 9-10):** Transaction and customer archive & restore with balance recalculation; export customer statement to PDF and share.
 
-**Sprint 5 (Week 11-12):** Nice-to-have features: push notifications for due dates, full reports dashboard and dark mode; UI polish and bug fixing.
+**Sprint 5 (Week 11-12):** Nice-to-have features: push notifications for due dates, full reports dashboard, dark mode and Arabic/English language; UI polish and bug fixing.
 
 **Sprint 6 (Week 13-14):** Final testing and presentation prep.
 
