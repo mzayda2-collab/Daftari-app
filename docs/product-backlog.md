@@ -9,7 +9,7 @@
 
 ## Must-Have Stories (Priority 1)
 
-### Story #1: Project Setup & Configuration — 2 points
+### Story #1: Project Setup & Configuration 
 **Priority:** Must-Have · **Estimated Points:** 2 · **Sprint:** Sprint 1
 
 **As a** development team
@@ -32,7 +32,7 @@
 
 ---
 
-### Story #2: Registration with Email Verification — 5 points
+### Story #2: Registration with Email Verification 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 1
 
 **As a** new shop owner
@@ -61,7 +61,7 @@
 
 ---
 
-### Story #3: Login — 3 points
+### Story #3: Login 
 **Priority:** Must-Have · **Estimated Points:** 3 · **Sprint:** Sprint 1
 
 **As a** registered shop owner
@@ -84,7 +84,7 @@
 
 ---
 
-### Story #4: Password Reset — 2 points
+### Story #4: Password Reset 
 **Priority:** Must-Have · **Estimated Points:** 2 · **Sprint:** Sprint 1
 
 **As a** shop owner who forgot my password
@@ -112,7 +112,7 @@
 
 ---
 
-### Story #5: Guest Mode — 3 points
+### Story #5: Guest Mode 
 **Priority:** Must-Have · **Estimated Points:** 3 · **Sprint:** Sprint 1
 
 **As a** new owner who is not ready to register
@@ -136,7 +136,7 @@
 
 ---
 
-### Story #6: Upgrade a Guest to an Account — 5 points
+### Story #6: Upgrade a Guest to an Account 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 2
 
 **As a** guest who decided to keep using the app
@@ -161,7 +161,7 @@
 
 ---
 
-### Story #7: PIN and Fingerprint App Lock — 5 points
+### Story #7: PIN and Fingerprint App Lock 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 2
 
 **As a** shop owner
@@ -188,7 +188,7 @@
 
 ---
 
-### Story #8: Add a Customer — 3 points
+### Story #8: Add a Customer 
 **Priority:** Must-Have · **Estimated Points:** 3 · **Sprint:** Sprint 2
 
 **As a** shop owner
@@ -210,7 +210,7 @@
 
 ---
 
-### Story #9: Customers List, Search and Status — 5 points
+### Story #9: Customers List, Search and Status 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 2
 
 **As a** shop owner
@@ -230,7 +230,7 @@
 
 ---
 
-### Story #10: Edit Customer Details — 3 points
+### Story #10: Edit Customer Details 
 **Priority:** Must-Have · **Estimated Points:** 3 · **Sprint:** Sprint 2
 
 **As a** shop owner
@@ -253,7 +253,7 @@
 
 ---
 
-### Story #11: Record a Debt — 5 points
+### Story #11: Record a Debt 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 3
 
 **As a** shop owner
@@ -278,7 +278,7 @@
 
 ---
 
-### Story #12: Record a Payment — 3 points
+### Story #12: Record a Payment 
 **Priority:** Must-Have · **Estimated Points:** 3 · **Sprint:** Sprint 3
 
 **As a** shop owner
@@ -303,7 +303,7 @@
 
 ---
 
-### Story #13: Edit a Transaction with Edit History — 5 points
+### Story #13: Edit a Transaction with Edit History 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 3
 
 **As a** shop owner
@@ -327,7 +327,7 @@
 
 ---
 
-### Story #14: Archive and Restore a Transaction — 5 points
+### Story #14: Archive and Restore a Transaction 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 4
 
 **As a** shop owner
@@ -350,7 +350,7 @@
 
 ---
 
-### Story #15: Archive and Restore a Customer — 3 points
+### Story #15: Archive and Restore a Customer 
 **Priority:** Must-Have · **Estimated Points:** 3 · **Sprint:** Sprint 4
 
 **As a** shop owner
@@ -373,7 +373,7 @@
 
 ---
 
-### Story #16: Share a Customer Statement as PDF — 5 points
+### Story #16: Share a Customer Statement as PDF 
 **Priority:** Must-Have · **Estimated Points:** 5 · **Sprint:** Sprint 4
 
 **As a** shop owner
@@ -397,7 +397,7 @@
 
 ## Should-Have Stories (Priority 2)
 
-### Story #17: Due-Date Notifications and WhatsApp Reminders — 8 points
+### Story #17: Due-Date Notifications and WhatsApp Reminders 
 **Priority:** Should-Have · **Estimated Points:** 8 · **Sprint:** Sprint 5
 
 **As a** shop owner
@@ -422,7 +422,7 @@
 
 ---
 
-### Story #18: Reports Dashboard — 8 points
+### Story #18: Reports Dashboard 
 **Priority:** Should-Have · **Estimated Points:** 8 · **Sprint:** Sprint 5
 
 **As a** shop owner
@@ -446,7 +446,7 @@
 
 ## Nice-to-Have Stories (Priority 3)
 
-### Story #19: Dark Mode — 2 points
+### Story #19: Dark Mode 
 **Priority:** Nice-to-Have · **Estimated Points:** 2 · **Sprint:** Sprint 5
 
 **As a** shop owner who works at night
@@ -467,7 +467,7 @@
 
 ---
 
-### Story #20: Arabic and English Language — 3 points
+### Story #20: Arabic and English Language 
 **Priority:** Nice-to-Have · **Estimated Points:** 3 · **Sprint:** Sprint 5
 
 **As a** shop owner
