@@ -10,12 +10,9 @@ local.properties
 .cxx/
 
 # Android Studio / IntelliJ
-.idea/caches/
-.idea/modules.xml
-.idea/*.iml
+.idea/
 *.hprof
 
 # Keystores & signing
 *.jks
 *.keystore
-app/google-services.json
