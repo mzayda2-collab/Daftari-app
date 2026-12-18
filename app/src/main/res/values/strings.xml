@@ -49,4 +49,12 @@
     <string name="verify_resent">بعتنالك الرابط كمان مرة.</string>
     <string name="verify_sent_to">بعتنا رابط تفعيل على</string>
     <string name="verify_title">فعّل بريدك الإلكتروني</string>
+    <!-- تسجيل الدخول (القصة #3) -->
+    <string name="auth_create_account_link">أنشئ حساباً</string>
+    <string name="auth_forgot_link">نسيت كلمة السر؟</string>
+    <string name="auth_login_button">تسجيل الدخول</string>
+    <string name="auth_login_subtitle">سجّل دخولك لتتابع حسابات زبائنك</string>
+    <string name="auth_login_title">أهلاً فيك من جديد</string>
+    <string name="auth_no_account">ما عندك حساب؟</string>
+    <string name="auth_remember_me">تذكرني</string>
 </resources>

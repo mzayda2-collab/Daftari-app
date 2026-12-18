@@ -86,6 +86,18 @@ public class AuthRepository {
                 })
                 .addOnFailureListener(e -> callback.onError(toAuthError(e)));
     }
+    public void login(String email, String password, Callback<Boolean> callback) {
+        auth.signInWithEmailAndPassword(email.trim(), password)
+                .addOnSuccessListener(result -> {
+                    FirebaseUser user = result.getUser();
+                    if (user == null) {
+                        callback.onError(AuthError.UNKNOWN);
+                        return;
+                    }
+                    callback.onSuccess(!user.isAnonymous() && user.isEmailVerified());
+                })
+                .addOnFailureListener(e -> callback.onError(toAuthError(e)));
+    }
 
     /** إعادة إرسال رابط التفعيل. */
     public void resendVerificationEmail(Callback<Void> callback) {
