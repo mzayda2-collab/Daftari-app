@@ -15,7 +15,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** شاشة تسجيل الدخول. كل المنطق بـ LoginViewModel، وهون عرض بس. */
+
 public class LoginActivity extends AppCompatActivity {
 
     private LoginViewModel viewModel;
