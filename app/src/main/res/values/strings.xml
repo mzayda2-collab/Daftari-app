@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">Daftarii</string>
+    <string name="app_name">دفتري</string>
+
+    <!-- وصف أزرار عامة (للقارئ الصوتي) -->
+    <string name="auth_back">رجوع</string>
+    <string name="pin_delete">حذف</string>
 </resources>
