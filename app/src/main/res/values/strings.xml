@@ -57,4 +57,12 @@
     <string name="auth_login_title">أهلاً فيك من جديد</string>
     <string name="auth_no_account">ما عندك حساب؟</string>
     <string name="auth_remember_me">تذكرني</string>
+
+    <!-- استعادة كلمة السر (القصة #4) -->
+    <string name="forgot_back_to_login">رجوع لتسجيل الدخول</string>
+    <string name="forgot_send">أرسل رابط الاستعادة</string>
+    <string name="forgot_sent_body">إذا البريد مسجّل عنا، رح يوصلك رابط. افحص بريدك، وإذا ما لقيته شوف مجلد الرسائل غير المرغوبة.</string>
+    <string name="forgot_sent_title">تم الإرسال</string>
+    <string name="forgot_subtitle">اكتب بريدك وبنبعتلك رابط لتعيين كلمة سر جديدة.</string>
+    <string name="forgot_title">نسيت كلمة السر؟</string>
 </resources>
