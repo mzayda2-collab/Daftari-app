@@ -55,10 +55,35 @@ public class AuthRepository {
         return user != null && !user.isAnonymous() && user.isEmailVerified();
     }
 
+    /** الزائر = حساب Anonymous بـ Firebase، بدون إيميل. */
+    public boolean isGuest() {
+        FirebaseUser user = auth.getCurrentUser();
+        return user != null && user.isAnonymous();
+    }
+
+    /**
+     * وقت إنشاء الحساب من سيرفر Firebase. للزائر هاد أول يوم بالتجربة،
+     * فما بيتغيّر لو المستخدم غيّر ساعة الجوال. 0 إذا مش معروف.
+     */
+    public long accountCreatedAt() {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || user.getMetadata() == null) return 0;
+        return user.getMetadata().getCreationTimestamp();
+    }
+
     @Nullable
     public String currentEmail() {
         FirebaseUser user = auth.getCurrentUser();
         return user != null ? user.getEmail() : null;
+    }
+
+    // ---------------- الزائر ----------------
+
+    /** الدخول كزائر. لازم Anonymous يكون مفعّل بـ Firebase Console ← Authentication. */
+    public void signInAsGuest(Callback<Void> callback) {
+        auth.signInAnonymously()
+                .addOnSuccessListener(r -> callback.onSuccess(null))
+                .addOnFailureListener(e -> callback.onError(toAuthError(e)));
     }
 
     // ---------------- إنشاء حساب وتفعيل الإيميل ----------------

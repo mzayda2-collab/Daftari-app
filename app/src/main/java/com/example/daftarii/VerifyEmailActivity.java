@@ -91,8 +91,7 @@ public class VerifyEmailActivity extends AppCompatActivity {
                     break;
                 case BACK_TO_LOGIN:
                 default:
-                    // شاشة الدخول بتنضاف مع القصة #3. لحد هداك الوقت بنرجع لإنشاء حساب.
-                    target = RegisterActivity.class;
+                    target = LoginActivity.class;
                     break;
             }
             Intent intent = new Intent(this, target);

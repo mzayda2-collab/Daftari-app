@@ -65,4 +65,22 @@
     <string name="forgot_sent_title">تم الإرسال</string>
     <string name="forgot_subtitle">اكتب بريدك وبنبعتلك رابط لتعيين كلمة سر جديدة.</string>
     <string name="forgot_title">نسيت كلمة السر؟</string>
+
+    <!-- وضع الزائر والرئيسية (القصة #5) -->
+    <string name="auth_guest_button">الدخول كزائر</string>
+    <string name="auth_or">أو</string>
+    <string name="guest_banner_action">إنشاء حساب</string>
+    <string name="guest_banner_days">ضايلك %1$d أيام تجربة · أنشئ حساب عشان ما تضيع بياناتك</string>
+    <string name="guest_banner_last_day">آخر يوم بالتجربة · أنشئ حساب عشان ما تضيع بياناتك</string>
+    <string name="guest_banner_title">أنت داخل كزائر</string>
+    <string name="profile_logout_anyway">اطلع على كل حال</string>
+    <string name="profile_logout_button">تسجيل الخروج</string>
+    <string name="profile_logout_confirm">اطلع</string>
+    <string name="profile_logout_guest_title">انت داخل كزائر</string>
+    <string name="profile_logout_title">تسجيل الخروج؟</string>
+    <string name="guest_expired_title">خلصت فترة التجربة</string>
+    <string name="guest_trial_expired">خلصت الـ 7 أيام تجربة. بياناتك محفوظة وما انمسح إشي، بس لازم تعمل حساب عشان تكمّل.</string>
+    <string name="guest_logout_message">إذا طلعت بدون ما تعمل حساب، كل البيانات اللي سجّلتها كزائر رح تضيع. بدك تعمل حساب بدل هيك؟</string>
+    <string name="logout_message">رح ترجع لشاشة تسجيل الدخول. بياناتك بتضل محفوظة بحسابك.</string>
+    <string name="home_welcome_subtitle">سجّل ديون زباينك ودفعاتهم بسهولة.</string>
 </resources>
