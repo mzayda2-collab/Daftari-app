@@ -47,7 +47,8 @@ public class LoginActivity extends AppCompatActivity {
                 text(etEmail), rawText(etPassword), cbRememberMe.isChecked()));
         findViewById(R.id.btnGoToRegister).setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
-        // زر "نسيت كلمة المرور" بينربط بشاشته مع القصة #4.
+        findViewById(R.id.btnForgotPassword).setOnClickListener(v ->
+                startActivity(new Intent(this, ForgotPasswordActivity.class)));
 
         observe();
 

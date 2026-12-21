@@ -126,6 +126,18 @@ public class AuthRepository {
                 .addOnFailureListener(e -> callback.onError(toAuthError(e)));
     }
 
+    // ---------------- استعادة كلمة السر ----------------
+
+    /**
+     * بيبعت رابط استعادة كلمة السر. الرابط بيشتغل مرة وحدة وإله مدة صلاحية،
+     * وصفحة Firebase بتحكي للمستخدم إذا الرابط انتهى أو انستعمل، فبيطلب واحد جديد من التطبيق.
+     */
+    public void sendPasswordReset(String email, Callback<Void> callback) {
+        auth.sendPasswordResetEmail(email.trim())
+                .addOnSuccessListener(v -> callback.onSuccess(null))
+                .addOnFailureListener(e -> callback.onError(toAuthError(e)));
+    }
+
     /**
      * لشاشة التفعيل ("تغيير البريد"): بيمسح الحساب اللي لسا ما تفعّل وبيطلّع المستخدم.
      * هيك الإيميل الغلط ما بيضل محجوز.
