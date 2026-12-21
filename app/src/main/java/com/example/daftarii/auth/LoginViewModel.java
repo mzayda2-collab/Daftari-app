@@ -9,6 +9,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.daftarii.R;
 import com.example.daftarii.logic.AuthError;
+import com.example.daftarii.logic.GuestTrial;
 import com.example.daftarii.logic.Validators;
 import com.example.daftarii.util.Event;
 
@@ -16,7 +17,7 @@ import com.example.daftarii.util.Event;
 public class LoginViewModel extends AndroidViewModel {
 
     /** وين بيروح المستخدم بعد الدخول. */
-    public enum Destination { HOME, VERIFY_EMAIL }
+    public enum Destination { HOME, VERIFY_EMAIL, GUEST_EXPIRED }
 
     private final AuthRepository repo;
     private final SessionPrefs prefs;
@@ -45,13 +46,17 @@ public class LoginViewModel extends AndroidViewModel {
 
     /**
      * بتنادى لما الشاشة تفتح:
+     * - زائر: على الرئيسية، أو إذا خلصت الـ 7 أيام بنطلب منه يعمل حساب (وبياناته بتضل).
      * - "تذكرني" معلّمة والحساب مفعّل: على الرئيسية مباشرة، بدون ما يكتب الإيميل وكلمة السر.
      * - حساب لسا مش مفعّل: على شاشة التفعيل.
      * - مسجّل دخول بس ما علّم "تذكرني": بنطلّعه، وبيسجّل دخول من جديد.
      */
     public void checkSession() {
         if (!repo.isSignedIn()) return;
-        if (!repo.isEmailVerified()) {
+        if (repo.isGuest()) {
+            boolean expired = GuestTrial.isExpired(repo.accountCreatedAt(), System.currentTimeMillis());
+            navigation.setValue(new Event<>(expired ? Destination.GUEST_EXPIRED : Destination.HOME));
+        } else if (!repo.isEmailVerified()) {
             navigation.setValue(new Event<>(Destination.VERIFY_EMAIL));
         } else if (prefs.isRememberMe()) {
             navigation.setValue(new Event<>(Destination.HOME));
@@ -78,6 +83,24 @@ public class LoginViewModel extends AndroidViewModel {
                 navigation.setValue(new Event<>(Boolean.TRUE.equals(verified)
                         ? Destination.HOME
                         : Destination.VERIFY_EMAIL));
+            }
+
+            @Override
+            public void onError(@NonNull AuthError error) {
+                loading.setValue(false);
+                message.setValue(new Event<>(AuthMessages.of(error)));
+            }
+        });
+    }
+
+    /** الدخول كزائر (7 أيام تجربة). */
+    public void loginAsGuest() {
+        loading.setValue(true);
+        repo.signInAsGuest(new AuthRepository.Callback<Void>() {
+            @Override
+            public void onSuccess(Void ignored) {
+                loading.setValue(false);
+                navigation.setValue(new Event<>(Destination.HOME));
             }
 
             @Override

@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.daftarii.auth.LoginViewModel;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
@@ -23,7 +24,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputLayout tilEmail, tilPassword;
     private TextInputEditText etEmail, etPassword;
     private MaterialCheckBox cbRememberMe;
-    private MaterialButton btnLogin;
+    private MaterialButton btnLogin, btnGuest;
     private LinearProgressIndicator progress;
 
     @Override
@@ -39,12 +40,14 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etLoginPassword);
         cbRememberMe = findViewById(R.id.cbRememberMe);
         btnLogin = findViewById(R.id.btnLogin);
+        btnGuest = findViewById(R.id.btnGuest);
         progress = findViewById(R.id.progressLogin);
 
         cbRememberMe.setChecked(viewModel.isRememberMe());
 
         btnLogin.setOnClickListener(v -> viewModel.login(
                 text(etEmail), rawText(etPassword), cbRememberMe.isChecked()));
+        btnGuest.setOnClickListener(v -> viewModel.loginAsGuest());
         findViewById(R.id.btnGoToRegister).setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
         findViewById(R.id.btnForgotPassword).setOnClickListener(v ->
@@ -61,6 +64,7 @@ public class LoginActivity extends AppCompatActivity {
             boolean on = Boolean.TRUE.equals(loading);
             progress.setVisibility(on ? View.VISIBLE : View.GONE);
             btnLogin.setEnabled(!on);
+            btnGuest.setEnabled(!on);
         });
         viewModel.getEmailError().observe(this, res ->
                 tilEmail.setError(res == null ? null : getString(res)));
@@ -77,6 +81,10 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void navigate(LoginViewModel.Destination destination) {
+        if (destination == LoginViewModel.Destination.GUEST_EXPIRED) {
+            showGuestExpired();
+            return;
+        }
         Class<?> target = destination == LoginViewModel.Destination.VERIFY_EMAIL
                 ? VerifyEmailActivity.class
                 : MainActivity.class;
@@ -84,6 +92,21 @@ public class LoginActivity extends AppCompatActivity {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    /**
+     * خلصت تجربة الزائر (7 أيام): لازم يعمل حساب عشان يكمّل.
+     * ما بنمسح إشي، وبيانات الزائر بتضل محفوظة.
+     */
+    private void showGuestExpired() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.guest_expired_title)
+                .setMessage(R.string.guest_trial_expired)
+                .setCancelable(false)
+                .setPositiveButton(R.string.guest_banner_action, (d, w) ->
+                        startActivity(new Intent(this, RegisterActivity.class)))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     /** نص الحقل بدون مسافات بالأطراف (للإيميل). */
