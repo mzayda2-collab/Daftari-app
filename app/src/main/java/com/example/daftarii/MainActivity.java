@@ -2,24 +2,34 @@ package com.example.daftarii;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.daftarii.auth.AuthRepository;
 import com.example.daftarii.auth.SessionPrefs;
+import com.example.daftarii.customers.CustomersAdapter;
+import com.example.daftarii.customers.CustomersViewModel;
+import com.example.daftarii.customers.NewCustomerViewModel;
+import com.example.daftarii.util.Event;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * الرئيسية. بـ Sprint 1 فيها شريط الزائر وزر تسجيل الخروج.
- * قائمة الزباين بتنضاف هون مع القصص #8 و #9.
+ * الرئيسية: شريط الزائر، وقائمة الزباين، وزر "زبون جديد"، وتسجيل الخروج.
+ * البحث والحالة ومجموع الديون بينضافوا مع القصة #9.
  */
 public class MainActivity extends AppCompatActivity {
 
     private final AuthRepository repo = new AuthRepository();
+    private CustomersViewModel customers;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +48,50 @@ public class MainActivity extends AppCompatActivity {
         }
 
         findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());
+        setupCustomers();
+    }
+
+    private void setupCustomers() {
+        ViewModelProvider provider = new ViewModelProvider(this);
+        customers = provider.get(CustomersViewModel.class);
+
+        CustomersAdapter adapter = new CustomersAdapter();
+        RecyclerView list = findViewById(R.id.rvCustomers);
+        list.setLayoutManager(new LinearLayoutManager(this));
+        list.setAdapter(adapter);
+
+        View empty = findViewById(R.id.tvCustomersEmpty);
+        customers.getCustomers().observe(this, items -> {
+            adapter.submit(items);
+            empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+        });
+        customers.getMessage().observe(this, this::showMessage);
+        provider.get(NewCustomerViewModel.class).getMessage().observe(this, this::showMessage);
+
+        findViewById(R.id.btnNewCustomer).setOnClickListener(v -> openNewCustomer());
+    }
+
+    private void openNewCustomer() {
+        // كبستين ورا بعض ما بيفتحوا نافذتين
+        if (getSupportFragmentManager().findFragmentByTag(NewCustomerBottomSheet.TAG) != null) return;
+        new NewCustomerBottomSheet().showNow(getSupportFragmentManager(), NewCustomerBottomSheet.TAG);
+    }
+
+    private void showMessage(Event<Integer> event) {
+        Integer res = event.getIfNotHandled();
+        if (res != null) Toast.makeText(this, res, Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (customers != null) customers.start();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (customers != null) customers.stop();
     }
 
     @Override
@@ -69,6 +123,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void logout() {
+        // قبل signOut: وإلا الـ listener بيرجّع خطأ صلاحيات
+        customers.stop();
         new SessionPrefs(this).setRememberMe(false);
         repo.signOut();
         goToLogin();

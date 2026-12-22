@@ -82,5 +82,38 @@
     <string name="guest_trial_expired">خلصت الـ 7 أيام تجربة. بياناتك محفوظة وما انمسح إشي، بس لازم تعمل حساب عشان تكمّل.</string>
     <string name="guest_logout_message">إذا طلعت بدون ما تعمل حساب، كل البيانات اللي سجّلتها كزائر رح تضيع. بدك تعمل حساب بدل هيك؟</string>
     <string name="logout_message">رح ترجع لشاشة تسجيل الدخول. بياناتك بتضل محفوظة بحسابك.</string>
-    <string name="home_welcome_subtitle">سجّل ديون زباينك ودفعاتهم بسهولة.</string>
+
+    <!-- إضافة زبون (القصة #8) -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_new_customer">زبون جديد</string>
+    <string name="action_save_customer">حفظ الزبون</string>
+    <string name="amount_shekel">₪ %1$s</string>
+    <string name="customer_due_hint">موعد السداد: %1$s</string>
+    <string name="customer_due_none">بدون موعد سداد</string>
+    <string name="customer_first_debt_note">أول دين</string>
+    <string name="customer_name_required">اكتب اسم الزبون</string>
+    <string name="customer_name_too_long">الاسم طويل كتير (50 حرف بالكتير)</string>
+    <string name="customer_phone_exists">هاد الرقم لزبون تاني عندك</string>
+    <string name="customer_phone_invalid">رقم الجوال مش صحيح (مثلاً 0591234567)</string>
+    <string name="customer_saved">انحفظ الزبون</string>
+    <string name="customer_save_failed">ما قدرنا نحفظ الزبون. جرّب كمان مرة</string>
+    <string name="customers_empty">ما في زباين لسا. أضف أول زبون عشان تبلّش.</string>
+    <string name="customers_title">الزباين</string>
+    <string name="due_month">شهر</string>
+    <string name="due_none_chip">بدون</string>
+    <string name="due_specific_date">تاريخ محدد</string>
+    <string name="due_two_weeks">أسبوعين</string>
+    <string name="due_week">أسبوع</string>
+    <string name="error_amount_invalid">المبلغ مش صحيح (مثلاً 45.50)</string>
+    <string name="error_amount_not_positive">المبلغ لازم يكون أكبر من صفر</string>
+    <string name="error_amount_too_large">المبلغ كبير كتير</string>
+    <string name="hint_customer_name_example">مثال: أحمد خليل</string>
+    <string name="hint_customer_phone">05X XXX XXXX</string>
+    <string name="hint_first_debt">0.00</string>
+    <string name="label_customer_name_required">اسم الزبون *</string>
+    <string name="label_due_date">موعد السداد</string>
+    <string name="label_first_debt_optional">أول دين (اختياري)</string>
+    <string name="label_mobile">رقم الجوال</string>
+    <string name="load_failed">ما قدرنا نحمّل البيانات. تأكد من النت وجرّب كمان مرة</string>
+    <string name="no_phone">بدون رقم</string>
 </resources>

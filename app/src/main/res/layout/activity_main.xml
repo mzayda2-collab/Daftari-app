@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- الرئيسية. بـ Sprint 1: شريط الزائر وزر تسجيل الخروج.
-     قائمة الزباين بتنضاف هون مع القصص #8 و #9. -->
+<!-- الرئيسية: شريط الزائر، وقائمة الزباين، وزر "زبون جديد".
+     البحث والحالة ومجموع الديون بينضافوا مع القصة #9. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -12,32 +13,69 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp">
 
         <include layout="@layout/view_guest_banner" />
 
-        <TextView
-            style="@style/Daftari.Text.Title"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/app_name" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            style="@style/Daftari.Text.Subtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="@string/home_welcome_subtitle" />
+            <TextView
+                style="@style/Daftari.Text.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/customers_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogout"
+                style="@style/Daftari.Button.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/profile_logout_button" />
+        </LinearLayout>
     </LinearLayout>
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCustomers"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            tools:listitem="@layout/item_customer" />
+
+        <TextView
+            android:id="@+id/tvCustomersEmpty"
+            style="@style/Daftari.Text.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/customers_empty"
+            android:visibility="gone" />
+    </FrameLayout>
+
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnLogout"
-        style="@style/Daftari.Button.Secondary"
+        android:id="@+id/btnNewCustomer"
+        style="@style/Daftari.Button.Primary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
-        android:text="@string/profile_logout_button" />
+        android:text="@string/action_new_customer"
+        app:icon="@drawable/ic_user" />
 </LinearLayout>
