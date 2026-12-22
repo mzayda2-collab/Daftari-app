@@ -21,6 +21,7 @@ public final class Validators {
 
     public static final int NAME_MAX = 50;
     public static final int PASSWORD_MIN = 6;
+    public static final int PIN_LENGTH = 4;
 
     private static final Pattern EMAIL =
             Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
@@ -49,6 +50,12 @@ public final class Validators {
     public static Result shopName(String name) {
         if (name == null || name.trim().isEmpty()) return Result.EMPTY;
         return name.trim().length() <= NAME_MAX ? Result.OK : Result.TOO_LONG;
+    }
+
+    /** الـ PIN: 4 أرقام بالضبط. */
+    public static Result pin(String pin) {
+        if (pin == null || pin.isEmpty()) return Result.EMPTY;
+        return Money.normalizeDigits(pin).matches("\\d{" + PIN_LENGTH + "}") ? Result.OK : Result.INVALID_FORMAT;
     }
 
     /** اسم الزبون: إجباري ولحد 50 حرف. */

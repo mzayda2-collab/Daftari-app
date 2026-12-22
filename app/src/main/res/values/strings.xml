@@ -81,7 +81,7 @@
     <string name="guest_expired_title">خلصت فترة التجربة</string>
     <string name="guest_trial_expired">خلصت الـ 7 أيام تجربة. بياناتك محفوظة وما انمسح إشي، بس لازم تعمل حساب عشان تكمّل.</string>
     <string name="guest_logout_message">إذا طلعت بدون ما تعمل حساب، كل البيانات اللي سجّلتها كزائر رح تضيع. بدك تعمل حساب بدل هيك؟</string>
-    <string name="logout_message">رح ترجع لشاشة تسجيل الدخول. بياناتك بتضل محفوظة بحسابك.</string>
+    <string name="logout_message">رح ترجع لشاشة تسجيل الدخول، وينمسح رمز PIN عن هاد الجوال. بياناتك بتضل محفوظة بحسابك.</string>
 
     <!-- إضافة زبون (القصة #8) -->
     <string name="action_cancel">إلغاء</string>
@@ -116,4 +116,33 @@
     <string name="label_mobile">رقم الجوال</string>
     <string name="load_failed">ما قدرنا نحمّل البيانات. تأكد من النت وجرّب كمان مرة</string>
     <string name="no_phone">بدون رقم</string>
+
+    <!-- القفل بالـ PIN والبصمة، وحسابي (القصة #7) -->
+    <string name="pin_step">الخطوة %1$d من 2</string>
+    <string name="pin_create_title">اعمل رمز PIN</string>
+    <string name="pin_create_subtitle">4 أرقام بتفتح فيهم التطبيق كل مرة</string>
+    <string name="pin_confirm_title">أكّد رمز PIN</string>
+    <string name="pin_confirm_subtitle">اكتب نفس الـ 4 أرقام كمان مرة</string>
+    <string name="pin_mismatch">الرمزين مش متطابقين. ابدأ من جديد</string>
+    <string name="pin_entered">انكتب %1$d من 4 أرقام</string>
+    <string name="pin_changed">تغيّر رمز PIN</string>
+    <string name="lock_welcome">أهلاً فيك من جديد</string>
+    <string name="lock_biometric_hint">المس للفتح بالبصمة</string>
+    <string name="lock_biometric_button">الفتح بالبصمة</string>
+    <string name="lock_other_account">نسيت الرمز أو بدك حساب تاني؟</string>
+    <string name="lock_wrong_pin">رمز PIN غلط. ضايلك %1$d محاولات</string>
+    <string name="lock_wrong_pin_last">رمز PIN غلط. ضايلك محاولة وحدة</string>
+    <string name="lock_locked_out">محاولات كتير. جرّب بعد %1$d ثانية</string>
+    <string name="lock_other_account_title">تسجيل دخول من جديد؟</string>
+    <string name="lock_other_account_message">رح تطلع من الحساب وينمسح رمز PIN عن هاد الجوال. بياناتك بتضل محفوظة، وبتسجّل دخول بالبريد وكلمة السر.</string>
+    <string name="biometric_prompt_title">فتح دفتري</string>
+    <string name="biometric_prompt_subtitle">استخدم بصمتك عشان تفتح التطبيق</string>
+    <string name="biometric_prompt_use_pin">استخدام PIN</string>
+    <string name="profile_title">حسابي</string>
+    <string name="profile_guest_hint">اعمل حساب عشان تقفل التطبيق برمز PIN وما تضيع بياناتك.</string>
+    <string name="profile_security">الأمان</string>
+    <string name="profile_biometric">الفتح بالبصمة</string>
+    <string name="profile_biometric_hint">بدل ما تكتب رمز PIN</string>
+    <string name="profile_biometric_unavailable">ما في بصمة مسجّلة على هاد الجوال</string>
+    <string name="profile_change_pin">تغيير رمز PIN</string>
 </resources>

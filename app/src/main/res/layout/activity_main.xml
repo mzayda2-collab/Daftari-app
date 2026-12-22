@@ -35,11 +35,11 @@
                 android:text="@string/customers_title" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogout"
+                android:id="@+id/btnProfile"
                 style="@style/Daftari.Button.Link"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/profile_logout_button" />
+                android:text="@string/profile_title" />
         </LinearLayout>
     </LinearLayout>
 

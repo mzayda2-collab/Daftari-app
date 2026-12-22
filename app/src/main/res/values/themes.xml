@@ -45,4 +45,12 @@
     </style>
 
     <style name="Theme.Supermarket" parent="Base.Theme.Supermarket" />
+
+    <!-- شاشة القفل: كلها plum، والشريط فوق وتحت بنفس اللون. -->
+    <style name="Theme.Daftari.Plum" parent="Theme.Supermarket">
+        <item name="android:windowBackground">@color/plum</item>
+        <item name="android:statusBarColor">@color/plum</item>
+        <item name="android:navigationBarColor">@color/plum</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
 </resources>

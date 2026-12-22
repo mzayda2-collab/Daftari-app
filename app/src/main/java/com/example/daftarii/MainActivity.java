@@ -15,15 +15,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.daftarii.auth.AuthRepository;
-import com.example.daftarii.auth.SessionPrefs;
 import com.example.daftarii.customers.CustomersAdapter;
 import com.example.daftarii.customers.CustomersViewModel;
 import com.example.daftarii.customers.NewCustomerViewModel;
 import com.example.daftarii.util.Event;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * الرئيسية: شريط الزائر، وقائمة الزباين، وزر "زبون جديد"، وتسجيل الخروج.
+ * الرئيسية: شريط الزائر، وقائمة الزباين، وزر "زبون جديد"، و"حسابي".
  * البحث والحالة ومجموع الديون بينضافوا مع القصة #9.
  */
 public class MainActivity extends AppCompatActivity {
@@ -47,7 +45,8 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());
+        findViewById(R.id.btnProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
         setupCustomers();
     }
 
@@ -99,35 +98,7 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         // كل مرة بترجع للرئيسية: بنحدّث أيام التجربة، وإذا خلصت بنوقف
         if (GuestBanner.setup(this)) return;
-    }
-
-    private void confirmLogout() {
-        if (repo.isGuest()) {
-            // الزائر: تحذير إنه بياناته رح تضيع، مع خيار يعمل حساب بدل ما يطلع
-            new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.profile_logout_guest_title)
-                    .setMessage(R.string.guest_logout_message)
-                    .setPositiveButton(R.string.guest_banner_action, (d, w) ->
-                            startActivity(new Intent(this, RegisterActivity.class)))
-                    .setNegativeButton(R.string.profile_logout_anyway, (d, w) -> logout())
-                    .setNeutralButton(android.R.string.cancel, null)
-                    .show();
-        } else {
-            new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.profile_logout_title)
-                    .setMessage(R.string.logout_message)
-                    .setPositiveButton(R.string.profile_logout_confirm, (d, w) -> logout())
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
-        }
-    }
-
-    private void logout() {
-        // قبل signOut: وإلا الـ listener بيرجّع خطأ صلاحيات
-        customers.stop();
-        new SessionPrefs(this).setRememberMe(false);
-        repo.signOut();
-        goToLogin();
+        if (repo.isSignedIn()) LockGuard.check(this);
     }
 
     private void goToLogin() {
