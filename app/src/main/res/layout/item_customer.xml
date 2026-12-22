@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- صف زبون بالقائمة. حالة الزبون (منتظم، يستحق قريباً، متأخر) بتنضاف مع القصة #9. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/shape_r18"
+    android:backgroundTint="@color/surface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/tvCustomerInitial"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/shape_circle"
+        android:backgroundTint="@color/lavender_soft"
+        android:fontFamily="@font/alexandria_semibold"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="@color/violet"
+        android:textSize="17sp"
+        tools:text="أ" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvCustomerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/readex_pro_semibold"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            tools:text="أحمد خليل" />
+
+        <TextView
+            android:id="@+id/tvCustomerPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            tools:text="0591234567" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvCustomerBalance"
+        style="@style/Daftari.Text.Amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textDirection="ltr"
+        android:textSize="16sp"
+        tools:text="₪ 45.50" />
+</LinearLayout>

@@ -14,6 +14,8 @@ public final class Validators {
         TOO_LONG,
         INVALID_FORMAT,
         TOO_SHORT,
+        NOT_POSITIVE,
+        TOO_LARGE,
         MISMATCH
     }
 
@@ -47,5 +49,42 @@ public final class Validators {
     public static Result shopName(String name) {
         if (name == null || name.trim().isEmpty()) return Result.EMPTY;
         return name.trim().length() <= NAME_MAX ? Result.OK : Result.TOO_LONG;
+    }
+
+    /** اسم الزبون: إجباري ولحد 50 حرف. */
+    public static Result customerName(String name) {
+        if (name == null || name.trim().isEmpty()) return Result.EMPTY;
+        return name.trim().length() <= NAME_MAX ? Result.OK : Result.TOO_LONG;
+    }
+
+    /** رقم الجوال اختياري. إذا انكتب لازم يكون 9 أو 10 أرقام وبيبدأ بـ 0 بعد التوحيد. */
+    public static Result phone(String phone) {
+        if (phone == null || phone.trim().isEmpty()) return Result.OK;
+        return normalizePhone(phone).matches("0\\d{8,9}") ? Result.OK : Result.INVALID_FORMAT;
+    }
+
+    /**
+     * بيوحّد شكل الرقم عشان نمنع التكرار: بيشيل المسافات والشرطات،
+     * وبيحوّل +970 / 00970 / +972 / 00972 لـ 0.
+     * مثال: "+970 59-123 4567" بيصير "0591234567".
+     */
+    public static String normalizePhone(String phone) {
+        if (phone == null) return "";
+        String p = Money.normalizeDigits(phone.trim()).replaceAll("[\\s\\-()]", "");
+        if (p.startsWith("+")) p = "00" + p.substring(1);
+        if (p.startsWith("00970") || p.startsWith("00972")) p = "0" + p.substring(5);
+        return p;
+    }
+
+    /** المبلغ: رقم صحيح، أكبر من صفر، ومش أكبر من Money.MAX_AGOROT. */
+    public static Result amount(String input) {
+        if (input == null || input.trim().isEmpty()) return Result.EMPTY;
+        String s = Money.normalizeDigits(input.trim()).replace('٫', '.').replace(',', '.');
+        if (!s.matches("\\d*(\\.\\d{0,2})?") || s.equals(".")) return Result.INVALID_FORMAT;
+        String whole = s.contains(".") ? s.substring(0, s.indexOf('.')) : s;
+        if (whole.length() > 9) return Result.TOO_LARGE;
+        Long agorot = Money.parseToAgorot(input);
+        if (agorot == null) return Result.TOO_LARGE;
+        return agorot > 0 ? Result.OK : Result.NOT_POSITIVE;
     }
 }
