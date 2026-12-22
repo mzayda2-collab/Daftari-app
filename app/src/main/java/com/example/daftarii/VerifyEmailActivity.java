@@ -83,8 +83,8 @@ public class VerifyEmailActivity extends AppCompatActivity {
             Class<?> target;
             switch (nav) {
                 case VERIFIED:
-                    // الإيميل تفعّل: على الرئيسية
-                    target = MainActivity.class;
+                    // الإيميل تفعّل: بيعمل PIN وبعدها الرئيسية
+                    target = LockActivity.class;
                     break;
                 case BACK_TO_REGISTER:
                     target = RegisterActivity.class;

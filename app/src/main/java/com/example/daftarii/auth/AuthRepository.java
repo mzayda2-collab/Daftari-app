@@ -72,6 +72,19 @@ public class AuthRepository {
     }
 
     @Nullable
+    public String currentUid() {
+        FirebaseUser user = auth.getCurrentUser();
+        return user != null ? user.getUid() : null;
+    }
+
+    /** اسم المحل، أو null إذا مش محفوظ. */
+    @Nullable
+    public String currentDisplayName() {
+        FirebaseUser user = auth.getCurrentUser();
+        return user != null ? user.getDisplayName() : null;
+    }
+
+    @Nullable
     public String currentEmail() {
         FirebaseUser user = auth.getCurrentUser();
         return user != null ? user.getEmail() : null;

@@ -85,9 +85,19 @@ public class LoginActivity extends AppCompatActivity {
             showGuestExpired();
             return;
         }
-        Class<?> target = destination == LoginViewModel.Destination.VERIFY_EMAIL
-                ? VerifyEmailActivity.class
-                : MainActivity.class;
+        Class<?> target;
+        switch (destination) {
+            case VERIFY_EMAIL:
+                target = VerifyEmailActivity.class;
+                break;
+            case LOCK:
+                // حساب مفعّل: PIN أو بصمة (وأول مرة بيعمل PIN)
+                target = LockActivity.class;
+                break;
+            default:
+                target = MainActivity.class;
+                break;
+        }
         Intent intent = new Intent(this, target);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);

@@ -17,7 +17,7 @@ import com.example.daftarii.util.Event;
 public class LoginViewModel extends AndroidViewModel {
 
     /** وين بيروح المستخدم بعد الدخول. */
-    public enum Destination { HOME, VERIFY_EMAIL, GUEST_EXPIRED }
+    public enum Destination { HOME, LOCK, VERIFY_EMAIL, GUEST_EXPIRED }
 
     private final AuthRepository repo;
     private final SessionPrefs prefs;
@@ -47,7 +47,7 @@ public class LoginViewModel extends AndroidViewModel {
     /**
      * بتنادى لما الشاشة تفتح:
      * - زائر: على الرئيسية، أو إذا خلصت الـ 7 أيام بنطلب منه يعمل حساب (وبياناته بتضل).
-     * - "تذكرني" معلّمة والحساب مفعّل: على الرئيسية مباشرة، بدون ما يكتب الإيميل وكلمة السر.
+     * - "تذكرني" معلّمة والحساب مفعّل: على شاشة القفل، بدون ما يكتب الإيميل وكلمة السر.
      * - حساب لسا مش مفعّل: على شاشة التفعيل.
      * - مسجّل دخول بس ما علّم "تذكرني": بنطلّعه، وبيسجّل دخول من جديد.
      */
@@ -59,7 +59,7 @@ public class LoginViewModel extends AndroidViewModel {
         } else if (!repo.isEmailVerified()) {
             navigation.setValue(new Event<>(Destination.VERIFY_EMAIL));
         } else if (prefs.isRememberMe()) {
-            navigation.setValue(new Event<>(Destination.HOME));
+            navigation.setValue(new Event<>(Destination.LOCK));
         } else {
             repo.signOut();
         }
@@ -81,7 +81,7 @@ public class LoginViewModel extends AndroidViewModel {
                 prefs.setRememberMe(rememberMe);
                 if (Boolean.TRUE.equals(verified)) repo.saveUserProfile(null, false);
                 navigation.setValue(new Event<>(Boolean.TRUE.equals(verified)
-                        ? Destination.HOME
+                        ? Destination.LOCK
                         : Destination.VERIFY_EMAIL));
             }
 
