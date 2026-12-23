@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- الرئيسية: شريط الزائر، وقائمة الزباين، وزر "زبون جديد".
-     البحث والحالة ومجموع الديون بينضافوا مع القصة #9. -->
+<!-- الرئيسية: شريط الزائر، ومجموع الديون، والبحث، وقائمة الزباين، وزر "زبون جديد". -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -41,6 +40,54 @@
                 android:layout_height="wrap_content"
                 android:text="@string/profile_title" />
         </LinearLayout>
+
+        <!-- مجموع ديون كل الزباين -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/shape_r24"
+            android:backgroundTint="@color/plum"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total_owed"
+                android:textColor="@color/on_plum_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvTotalOwed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/alexandria_semibold"
+                android:textColor="@color/on_plum"
+                android:textDirection="ltr"
+                android:textSize="28sp"
+                tools:text="₪ 1250.00" />
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Daftari.Field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:endIconMode="clear_text"
+            app:startIconDrawable="@drawable/ic_search">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSearch"
+                style="@style/Daftari.FieldInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/search_customers_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 
     <FrameLayout
