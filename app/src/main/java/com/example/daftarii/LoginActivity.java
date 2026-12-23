@@ -114,7 +114,7 @@ public class LoginActivity extends AppCompatActivity {
                 .setMessage(R.string.guest_trial_expired)
                 .setCancelable(false)
                 .setPositiveButton(R.string.guest_banner_action, (d, w) ->
-                        startActivity(new Intent(this, RegisterActivity.class)))
+                        startActivity(new Intent(this, GuestUpgradeActivity.class)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }

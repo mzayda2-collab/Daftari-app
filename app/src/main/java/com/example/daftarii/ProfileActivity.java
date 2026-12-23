@@ -103,7 +103,7 @@ public class ProfileActivity extends AppCompatActivity {
                     .setTitle(R.string.profile_logout_guest_title)
                     .setMessage(R.string.guest_logout_message)
                     .setPositiveButton(R.string.guest_banner_action, (d, w) ->
-                            startActivity(new Intent(this, RegisterActivity.class)))
+                            startActivity(new Intent(this, GuestUpgradeActivity.class)))
                     .setNegativeButton(R.string.profile_logout_anyway, (d, w) -> logout())
                     .setNeutralButton(R.string.action_cancel, null)
                     .show();
