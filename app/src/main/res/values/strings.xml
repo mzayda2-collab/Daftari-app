@@ -83,6 +83,17 @@
     <string name="guest_logout_message">إذا طلعت بدون ما تعمل حساب، كل البيانات اللي سجّلتها كزائر رح تضيع. بدك تعمل حساب بدل هيك؟</string>
     <string name="logout_message">رح ترجع لشاشة تسجيل الدخول، وينمسح رمز PIN عن هاد الجوال. بياناتك بتضل محفوظة بحسابك.</string>
 
+    <!-- الزائر بيعمل حساب (القصة #6) -->
+    <string name="guest_upgrade_title">احفظ بياناتك بحساب</string>
+    <string name="guest_upgrade_subtitle">كل اللي سجّلته كزائر رح يضل معك بحسابك.</string>
+    <string name="guest_upgrade_card_title">كل زباينك وديونهم</string>
+    <string name="guest_upgrade_card_body">بيضلوا كاملين بدون ما يضيع إشي</string>
+    <string name="guest_upgrade_benefit_backup">بياناتك محفوظة لو ضاع الجوال أو غيّرته</string>
+    <string name="guest_upgrade_benefit_pin">الفتح بالبصمة ورمز PIN</string>
+    <string name="guest_upgrade_benefit_reset">استرجاع كلمة السر عن طريق البريد</string>
+    <string name="guest_upgrade_submit">إنشاء الحساب</string>
+    <string name="guest_upgrade_link_not_sent">انعمل الحساب، بس ما قدرنا نبعت رابط التفعيل. اكبس "إعادة الإرسال"</string>
+
     <!-- إضافة زبون (القصة #8) -->
     <string name="action_cancel">إلغاء</string>
     <string name="action_new_customer">زبون جديد</string>
