@@ -156,4 +156,19 @@
     <string name="profile_biometric_hint">بدل ما تكتب رمز PIN</string>
     <string name="profile_biometric_unavailable">ما في بصمة مسجّلة على هاد الجوال</string>
     <string name="profile_change_pin">تغيير رمز PIN</string>
+
+    <!-- قائمة الزباين: المجموع والبحث والحالة (القصة #9) -->
+    <string name="total_owed">مجموع الديون</string>
+    <string name="search_customers_hint">ابحث بالاسم أو الرقم</string>
+    <string name="search_no_results">ما لقينا زبون بهاد الاسم أو الرقم</string>
+    <string name="status_on_time">منتظم</string>
+    <string name="status_settled">مسدّد</string>
+    <string name="status_due_today">موعده اليوم</string>
+    <string name="status_due_tomorrow">موعده بكرا</string>
+    <string name="status_due_two">موعده بعد يومين</string>
+    <string name="status_due_few">موعده بعد %1$d أيام</string>
+    <string name="status_overdue_one">متأخر يوم</string>
+    <string name="status_overdue_two">متأخر يومين</string>
+    <string name="status_overdue_few">متأخر %1$d أيام</string>
+    <string name="status_overdue_many">متأخر %1$d يوم</string>
 </resources>

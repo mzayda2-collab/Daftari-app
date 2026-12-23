@@ -2,7 +2,10 @@ package com.example.daftarii;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -18,11 +21,12 @@ import com.example.daftarii.auth.AuthRepository;
 import com.example.daftarii.customers.CustomersAdapter;
 import com.example.daftarii.customers.CustomersViewModel;
 import com.example.daftarii.customers.NewCustomerViewModel;
+import com.example.daftarii.logic.Money;
 import com.example.daftarii.util.Event;
+import com.google.android.material.textfield.TextInputEditText;
 
 /**
- * الرئيسية: شريط الزائر، وقائمة الزباين، وزر "زبون جديد"، و"حسابي".
- * البحث والحالة ومجموع الديون بينضافوا مع القصة #9.
+ * الرئيسية: شريط الزائر، ومجموع الديون، والبحث، وقائمة الزباين، وزر "زبون جديد"، و"حسابي".
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -35,7 +39,9 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            // ime: لما الكيبورد تفتح للبحث، القائمة بتصغر وما بتتغطى
+            Insets systemBars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
@@ -59,11 +65,27 @@ public class MainActivity extends AppCompatActivity {
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
 
-        View empty = findViewById(R.id.tvCustomersEmpty);
-        customers.getCustomers().observe(this, items -> {
-            adapter.submit(items);
-            empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+        customers.getCustomers().observe(this, adapter::submit);
+
+        TextView empty = findViewById(R.id.tvCustomersEmpty);
+        customers.getEmptyText().observe(this, res -> {
+            if (res != null) empty.setText(res);
+            empty.setVisibility(res != null ? View.VISIBLE : View.GONE);
         });
+
+        TextView total = findViewById(R.id.tvTotalOwed);
+        customers.getTotalOwed().observe(this, agorot ->
+                total.setText(getString(R.string.amount_shekel, Money.format(agorot))));
+
+        TextInputEditText search = findViewById(R.id.etSearch);
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
+                customers.search(s.toString());
+            }
+        });
+
         customers.getMessage().observe(this, this::showMessage);
         provider.get(NewCustomerViewModel.class).getMessage().observe(this, this::showMessage);
 
