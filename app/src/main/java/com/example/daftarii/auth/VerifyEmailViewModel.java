@@ -15,12 +15,13 @@ import com.example.daftarii.util.Event;
 /** منطق شاشة "فعّل بريدك". */
 public class VerifyEmailViewModel extends AndroidViewModel {
 
-    public enum Nav { VERIFIED, BACK_TO_LOGIN, BACK_TO_REGISTER }
+    public enum Nav { VERIFIED, BACK_TO_LOGIN, BACK_TO_REGISTER, BACK_TO_GUEST_UPGRADE }
 
     /** المدة قبل ما يقدر يعيد الإرسال، عشان Firebase ما يحظره (too many requests). */
     public static final int RESEND_COOLDOWN_SECONDS = 45;
 
     private final AuthRepository repo = new AuthRepository();
+    private final SessionPrefs prefs;
 
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     /** الثواني الضايلة قبل ما يقدر يعيد الإرسال. 0 = بيقدر هلأ. */
@@ -32,6 +33,7 @@ public class VerifyEmailViewModel extends AndroidViewModel {
 
     public VerifyEmailViewModel(@NonNull Application app) {
         super(app);
+        prefs = new SessionPrefs(app);
         // الرابط انبعت هلأ مع إنشاء الحساب، فبنبلّش العداد من أول
         startCooldown();
     }
@@ -54,6 +56,7 @@ public class VerifyEmailViewModel extends AndroidViewModel {
             public void onSuccess(Boolean verified) {
                 loading.setValue(false);
                 if (Boolean.TRUE.equals(verified)) {
+                    prefs.setUpgradingGuest(null);
                     navigation.setValue(new Event<>(Nav.VERIFIED));
                 } else {
                     message.setValue(new Event<>(R.string.verify_not_yet));
@@ -90,12 +93,20 @@ public class VerifyEmailViewModel extends AndroidViewModel {
 
     /** زر الرجوع: بيطلّع المستخدم، وبيقدر يسجّل دخول بعدين وبيرجع لهون إذا لسا ما فعّل. */
     public void back() {
+        if (prefs.isUpgradingGuest(repo.currentUid())) {
+            returnToGuest();
+            return;
+        }
         repo.signOut();
         navigation.setValue(new Event<>(Nav.BACK_TO_LOGIN));
     }
 
     /** "تغيير البريد الإلكتروني": بيمسح الحساب غير المفعّل وبيرجع لإنشاء حساب. */
     public void changeEmail() {
+        if (prefs.isUpgradingGuest(repo.currentUid())) {
+            returnToGuest();
+            return;
+        }
         loading.setValue(true);
         repo.deleteUnverifiedAccount(new AuthRepository.Callback<Void>() {
             @Override
@@ -108,6 +119,51 @@ public class VerifyEmailViewModel extends AndroidViewModel {
             public void onError(@NonNull AuthError error) {
                 loading.setValue(false);
                 navigation.setValue(new Event<>(Nav.BACK_TO_REGISTER));
+            }
+        });
+    }
+
+    /**
+     * زائر عمل حساب ولسا ما فعّله، وبدّه يرجع أو يغيّر الإيميل: بيرجع زائر وبياناته معه.
+     * ما بنحذف الحساب هون أبداً، لأنه بيانات الزائر عليه.
+     * بنفحص التفعيل أول: ممكن يكون كبس الرابط قبل ما يرجع للتطبيق.
+     */
+    private void returnToGuest() {
+        loading.setValue(true);
+        repo.reloadAndCheckVerified(new AuthRepository.Callback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean verified) {
+                if (Boolean.TRUE.equals(verified)) {
+                    loading.setValue(false);
+                    prefs.setUpgradingGuest(null);
+                    navigation.setValue(new Event<>(Nav.VERIFIED));
+                } else {
+                    unlinkEmail();
+                }
+            }
+
+            @Override
+            public void onError(@NonNull AuthError error) {
+                loading.setValue(false);
+                message.setValue(new Event<>(AuthMessages.of(error)));
+            }
+        });
+    }
+
+    private void unlinkEmail() {
+        repo.backToGuest(new AuthRepository.Callback<Void>() {
+            @Override
+            public void onSuccess(Void ignored) {
+                loading.setValue(false);
+                prefs.setUpgradingGuest(null);
+                repo.saveUserProfile(null, false);
+                navigation.setValue(new Event<>(Nav.BACK_TO_GUEST_UPGRADE));
+            }
+
+            @Override
+            public void onError(@NonNull AuthError error) {
+                loading.setValue(false);
+                message.setValue(new Event<>(AuthMessages.of(error)));
             }
         });
     }

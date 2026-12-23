@@ -21,6 +21,8 @@ public class RegistrationLogicTest {
         assertEquals(AuthError.INVALID_EMAIL, AuthError.fromFirebaseCode("ERROR_INVALID_EMAIL"));
         assertEquals(AuthError.USER_DISABLED, AuthError.fromFirebaseCode("ERROR_USER_DISABLED"));
         assertEquals(AuthError.EMAIL_IN_USE, AuthError.fromFirebaseCode("ERROR_EMAIL_ALREADY_IN_USE"));
+        // نفس الخطأ لما الزائر يعمل حساب (linkWithCredential)
+        assertEquals(AuthError.EMAIL_IN_USE, AuthError.fromFirebaseCode("ERROR_CREDENTIAL_ALREADY_IN_USE"));
         assertEquals(AuthError.WEAK_PASSWORD, AuthError.fromFirebaseCode("ERROR_WEAK_PASSWORD"));
         assertEquals(AuthError.TOO_MANY_REQUESTS, AuthError.fromFirebaseCode("ERROR_TOO_MANY_REQUESTS"));
         assertEquals(AuthError.NETWORK, AuthError.fromFirebaseCode("ERROR_NETWORK_REQUEST_FAILED"));

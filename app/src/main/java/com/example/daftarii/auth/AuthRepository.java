@@ -7,6 +7,7 @@ import com.example.daftarii.logic.AuthError;
 
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.FirebaseTooManyRequestsException;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseUser;
@@ -95,6 +96,44 @@ public class AuthRepository {
     /** الدخول كزائر. لازم Anonymous يكون مفعّل بـ Firebase Console ← Authentication. */
     public void signInAsGuest(Callback<Void> callback) {
         auth.signInAnonymously()
+                .addOnSuccessListener(r -> callback.onSuccess(null))
+                .addOnFailureListener(e -> callback.onError(toAuthError(e)));
+    }
+
+    /**
+     * الزائر بيصير حساب: بنربط إيميل وكلمة سر بنفس حسابه (linkWithCredential).
+     * الـ uid ما بيتغيّر، فكل الزباين والديون بتضل مكانها.
+     *
+     * بينجح من لحظة الربط. النتيجة: true إذا انبعت رابط التفعيل، و false إذا لأ
+     * (الحساب جاهز، وبيقدر يعيد الإرسال من شاشة التفعيل).
+     */
+    public void upgradeGuest(String shopName, String email, String password, Callback<Boolean> callback) {
+        FirebaseUser guest = auth.getCurrentUser();
+        if (guest == null || !guest.isAnonymous()) {
+            callback.onError(AuthError.UNKNOWN);
+            return;
+        }
+        guest.linkWithCredential(EmailAuthProvider.getCredential(email.trim(), password))
+                .addOnSuccessListener(result -> {
+                    FirebaseUser user = result.getUser() != null ? result.getUser() : guest;
+                    UserProfileChangeRequest profile = new UserProfileChangeRequest.Builder()
+                            .setDisplayName(shopName.trim())
+                            .build();
+                    user.updateProfile(profile).addOnCompleteListener(ignored ->
+                            user.sendEmailVerification().addOnCompleteListener(sent ->
+                                    callback.onSuccess(sent.isSuccessful())));
+                })
+                .addOnFailureListener(e -> callback.onError(toAuthError(e)));
+    }
+
+    /** عكس التحويل: بيشيل الإيميل، وبيرجع زائر بنفس الـ uid ونفس البيانات. */
+    public void backToGuest(Callback<Void> callback) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) {
+            callback.onError(AuthError.UNKNOWN);
+            return;
+        }
+        user.unlink(EmailAuthProvider.PROVIDER_ID)
                 .addOnSuccessListener(r -> callback.onSuccess(null))
                 .addOnFailureListener(e -> callback.onError(toAuthError(e)));
     }

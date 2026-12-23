@@ -46,9 +46,8 @@ public final class GuestBanner {
                 ? activity.getString(R.string.guest_banner_last_day)
                 : activity.getString(R.string.guest_banner_days, days));
         banner.setVisibility(View.VISIBLE);
-        // تحويل حساب الزائر مع بياناته هو القصة #6 (Sprint 2). لهلّق: شاشة إنشاء حساب.
         banner.setOnClickListener(v ->
-                activity.startActivity(new Intent(activity, RegisterActivity.class)));
+                activity.startActivity(new Intent(activity, GuestUpgradeActivity.class)));
         return false;
     }
 }
