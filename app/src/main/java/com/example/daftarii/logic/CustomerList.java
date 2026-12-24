@@ -35,6 +35,19 @@ public final class CustomerList {
     }
 
     /**
+     * الرقم مستعمل لزبون تاني؟ لما نعدّل زبون، رقمه هو نفسه مش تكرار.
+     *
+     * @param ownerIds   الزباين اللي عندهم هاد الرقم
+     * @param customerId الزبون اللي بنعدّله، أو null لزبون جديد
+     */
+    public static boolean usedByAnother(List<String> ownerIds, String customerId) {
+        for (String id : ownerIds) {
+            if (!id.equals(customerId)) return true;
+        }
+        return false;
+    }
+
+    /**
      * بيوحّد الكتابة العربية عشان البحث: "احمد" بتلاقي "أحمد"، و"فاطمه" بتلاقي "فاطمة".
      * وبيشيل التشكيل، وبيصغّر الإنجليزي.
      */
