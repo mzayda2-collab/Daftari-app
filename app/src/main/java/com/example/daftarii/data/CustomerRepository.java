@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.daftarii.Customer;
+import com.example.daftarii.logic.CustomerList;
 import com.example.daftarii.logic.TransactionType;
 import com.example.daftarii.logic.Validators;
 import com.google.firebase.firestore.DocumentReference;
@@ -43,17 +44,71 @@ public class CustomerRepository {
                 });
     }
 
-    /** الرقم (بعد التوحيد) مستخدم لزبون تاني؟ الرقم الفاضي ما بينحسب مكرر. */
-    public void phoneExists(@Nullable String phone, @NonNull Listener<Boolean> listener) {
+    /** زبون واحد لحظة بلحظة. بيرجّع null إذا مش موجود. لازم remove() لما الشاشة توقف. */
+    @Nullable
+    public ListenerRegistration listenOne(@NonNull String customerId,
+                                          @NonNull Listener<Customer> listener,
+                                          @NonNull Listener<Exception> onError) {
+        String uid = Db.uid();
+        if (uid == null) return null;
+        return Db.customers(uid).document(customerId).addSnapshotListener((doc, e) -> {
+            if (e != null) {
+                onError.onChanged(e);
+                return;
+            }
+            listener.onChanged(doc != null && doc.exists() ? Db.toCustomer(doc) : null);
+        });
+    }
+
+    /**
+     * الرقم (بعد التوحيد) مستخدم لزبون تاني؟ الرقم الفاضي ما بينحسب مكرر.
+     *
+     * @param customerId الزبون اللي بنعدّله (رقمه هو مش تكرار)، أو null لزبون جديد
+     */
+    public void phoneExists(@Nullable String phone, @Nullable String customerId,
+                            @NonNull Listener<Boolean> listener) {
         String uid = Db.uid();
         String p = Validators.normalizePhone(phone);
         if (uid == null || p.isEmpty()) {
             listener.onChanged(false);
             return;
         }
-        Db.customers(uid).whereEqualTo(Db.F_PHONE, p).limit(1).get()
-                .addOnCompleteListener(t -> listener.onChanged(
-                        t.isSuccessful() && t.getResult() != null && !t.getResult().isEmpty()));
+        // 2 بتكفي: ممكن واحد منهم يكون الزبون نفسه
+        Db.customers(uid).whereEqualTo(Db.F_PHONE, p).limit(2).get()
+                .addOnCompleteListener(t -> {
+                    List<String> owners = new ArrayList<>();
+                    if (t.isSuccessful() && t.getResult() != null) {
+                        for (DocumentSnapshot d : t.getResult().getDocuments()) owners.add(d.getId());
+                    }
+                    listener.onChanged(CustomerList.usedByAnother(owners, customerId));
+                });
+    }
+
+    /** تعديل الاسم والرقم. الرصيد والموعد ما بيتغيّروا. */
+    public void updateDetails(@NonNull String customerId, @NonNull String name, @Nullable String phone,
+                              @NonNull Listener<Boolean> onDone) {
+        String cleanPhone = Validators.normalizePhone(phone);
+        Map<String, Object> changes = new HashMap<>();
+        changes.put(Db.F_NAME, name.trim());
+        changes.put(Db.F_PHONE, cleanPhone.isEmpty() ? null : cleanPhone);
+        update(customerId, changes, onDone);
+    }
+
+    /** @param dueDate الموعد الجديد، أو 0 بدون موعد */
+    public void updateDueDate(@NonNull String customerId, long dueDate, @NonNull Listener<Boolean> onDone) {
+        Map<String, Object> changes = new HashMap<>();
+        changes.put(Db.F_DUE, dueDate);
+        update(customerId, changes, onDone);
+    }
+
+    private void update(String customerId, Map<String, Object> changes, Listener<Boolean> onDone) {
+        String uid = Db.uid();
+        if (uid == null) {
+            onDone.onChanged(false);
+            return;
+        }
+        Db.customers(uid).document(customerId).update(changes)
+                .addOnCompleteListener(t -> onDone.onChanged(t.isSuccessful()));
     }
 
     /**

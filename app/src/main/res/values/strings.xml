@@ -171,4 +171,11 @@
     <string name="status_overdue_two">متأخر يومين</string>
     <string name="status_overdue_few">متأخر %1$d أيام</string>
     <string name="status_overdue_many">متأخر %1$d يوم</string>
+
+    <!-- حساب الزبون وتعديله (القصة #10) -->
+    <string name="action_edit">تعديل</string>
+    <string name="action_save_changes">حفظ التعديل</string>
+    <string name="customer_edit_title">تعديل الزبون</string>
+    <string name="customer_updated">انحفظ التعديل</string>
+    <string name="label_balance">الرصيد</string>
 </resources>

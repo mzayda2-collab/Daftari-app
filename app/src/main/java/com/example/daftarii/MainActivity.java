@@ -60,7 +60,9 @@ public class MainActivity extends AppCompatActivity {
         ViewModelProvider provider = new ViewModelProvider(this);
         customers = provider.get(CustomersViewModel.class);
 
-        CustomersAdapter adapter = new CustomersAdapter();
+        CustomersAdapter adapter = new CustomersAdapter(customer ->
+                startActivity(new Intent(this, CustomerDetailActivity.class)
+                        .putExtra(CustomerDetailActivity.EXTRA_CUSTOMER_ID, customer.getId())));
         RecyclerView list = findViewById(R.id.rvCustomers);
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
