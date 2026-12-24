@@ -9,11 +9,13 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.daftarii.R;
 import com.example.daftarii.data.CustomerRepository;
+import com.example.daftarii.logic.DueDates;
 import com.example.daftarii.logic.Money;
 import com.example.daftarii.logic.Validators;
 import com.example.daftarii.util.Event;
 
 import java.util.Calendar;
+import java.util.TimeZone;
 
 /**
  * منطق نافذة "زبون جديد". مربوط بالرئيسية (مش بالنافذة)، لأنه النافذة بتسكّر
@@ -73,12 +75,8 @@ public class NewCustomerViewModel extends AndroidViewModel {
         setDueDate(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH));
     }
 
-    /** الساعة 12 الظهر، عشان اليوم ما يتغيّر مع التوقيت الصيفي. */
     public void setDueDate(int year, int month, int day) {
-        Calendar cal = Calendar.getInstance();
-        cal.set(year, month, day, 12, 0, 0);
-        cal.set(Calendar.MILLISECOND, 0);
-        dueDate.setValue(cal.getTimeInMillis());
+        dueDate.setValue(DueDates.atNoon(year, month, day, TimeZone.getDefault()));
     }
 
     public void clearDueDate() {
@@ -103,7 +101,7 @@ public class NewCustomerViewModel extends AndroidViewModel {
 
         saving.setValue(true);
         int current = session;
-        repo.phoneExists(phone, exists -> {
+        repo.phoneExists(phone, null, exists -> {
             if (current != session) return;
             saving.setValue(false);
             if (exists) {

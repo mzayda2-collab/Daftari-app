@@ -41,6 +41,9 @@
             android:name=".MainActivity"
             android:exported="false" />
         <activity
+            android:name=".CustomerDetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".LockActivity"
             android:exported="false"
             android:theme="@style/Theme.Daftari.Plum" />
